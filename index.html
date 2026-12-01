@@ -841,6 +841,150 @@
       cursor: pointer;
     }
 
+    /* Vista de película */
+    .film-title-link {
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--accent-warm);
+      text-underline-offset: 4px;
+    }
+
+    html.film-mode, html.film-mode body {
+      background: #000000;
+      background-image: none;
+    }
+
+    #movieView {
+      min-height: 100vh;
+      background: #000000;
+    }
+
+    .film-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .film-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 1.5rem;
+    }
+
+    .film-poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(198, 134, 66, 0.15);
+      border: 1px solid var(--border-aged);
+    }
+
+    .film-poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-info h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      text-align: left;
+    }
+
+    .film-meta {
+      color: #e6cfa6;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .film-meta .dir-link {
+      color: var(--accent-warm);
+    }
+
+    .film-scores {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .film-score {
+      border: 1px solid var(--border-aged);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.9rem 1.4rem;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .score-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e6cfa6;
+    }
+
+    .score-value {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-warm);
+    }
+
+    .film-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ffffff;
+      margin-bottom: 2rem;
+    }
+
+    .film-review-wrap {
+      border-top: 1px solid var(--border-aged);
+      padding-top: 1.5rem;
+    }
+
+    .film-review-wrap h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--accent-warm);
+      margin-bottom: 1rem;
+    }
+
+    .film-review p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: #ffffff;
+      margin-bottom: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .film-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .film-poster-wrap {
+        max-width: 280px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .film-info h1,
+      .film-meta {
+        text-align: center;
+      }
+      .film-scores {
+        justify-content: center;
+      }
+    }
+
     .movie-panel .analysis-content p {
       margin-bottom: 1rem;
       line-height: 1.6;
@@ -937,6 +1081,38 @@
         </div>
         <div class="movie-panel" id="mpanel-review">
           <div class="analysis-content" id="movieReview"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vista de una película: póster grande, puntuaciones y reseña -->
+  <div id="movieView" class="hidden">
+    <div class="film-page">
+      <button class="back-btn" id="filmBack">← Volver</button>
+      <div class="film-layout">
+        <div class="film-poster-wrap">
+          <img id="filmPoster" src="" alt="">
+          <div class="poster-fallback hidden" id="filmPosterFallback"></div>
+        </div>
+        <div class="film-info">
+          <h1 id="filmTitle"></h1>
+          <p class="film-meta" id="filmMeta"></p>
+          <div class="film-scores">
+            <div class="film-score">
+              <span class="score-label">IMDb</span>
+              <span class="score-value" id="filmImdb"></span>
+            </div>
+            <div class="film-score">
+              <span class="score-label">Mi puntuación</span>
+              <span class="score-value" id="filmMine"></span>
+            </div>
+          </div>
+          <p class="film-desc" id="filmDesc"></p>
+          <div class="film-review-wrap">
+            <h3>Mi reseña</h3>
+            <div class="film-review" id="filmReview"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1725,7 +1901,7 @@
       { title: "F1", year: 2025, director: "Joseph Kosinski", genre: "Drama / Acción", imdbId: "tt16311594", imdb: 7.6, description: "Un viejo campeón de Fórmula 1 vuelve a las pistas para rescatar a un equipo en crisis y guiar a un joven piloto con todo por demostrar.", poster: "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-0-1000-0-1500-crop.jpg", myScore: 9, review: "la verdad que me pareció una muy buena película, la interpretación de Brad Pitt, como piloto de la Fórmula 1, es bastante buena, se nota la preparación que hay por detrás por parte del actor, la película es muy interesante, como muestra a un jubilado, podría decirse, el cual busca aprovecharse de aquellos vacíos legales, aquellas trampas presentes en la Fórmula 1 para poder aprovechar y sacar ventaja por sobre el resto, en su medida, desesperada por salvar al equipo de su amigo. La trama es interesante, sobre todo para aquellas personas que no son fanáticas de la Fórmula 1, o quienes también les podría interesar, después de todo es una película no un documental acerca de la Fórmula 1. es mi opinión, hay un error que noté el cual es que la película se puede predecir en torno a que al principio en los títulos se muestra como el productor es Lewis Hamilton y como al final cuando los corredores de ápex se tienen que enfrentar contra el líder de la carrera, lógicamente aquel que va a ensuciar su imagen en una película, aquel que va a ser superado por dos corredores de un equipo que no existe, va a ser sin lugar a duda, Lewis Hamilton, es decir que podemos predecir que alguno de los dos corredores va a ganar. El realismo que hay es impresionante, el hecho de que la producción tenga Tomas hechas con cámaras profesionales utilizadas por la FIA es increíble. personalmente me gustó mucho que la carrera, la ganara el personaje, interpretado por Brad Pitt, ya que se opone con lo predecible que vendría ser, que gane el personaje, interpretado Damson Idris." },
       { title: "Homo Argentum", year: 2025, director: "Mariano Cohn, Gastón Duprat", genre: "Comedia", imdbId: "tt34996428", imdb: 5.8, description: "Dieciséis historias breves se mezclan con humor y crítica social para retratar la identidad argentina.", poster: "https://a.ltrbxd.com/resized/film-poster/1/3/4/8/2/4/2/1348242-homo-argentum-0-1000-0-1500-crop.jpg", myScore: 2, review: "le tenía muchísimas espectativas y me decepcionó." },
       { title: "Ford v Ferrari", year: 2019, director: "James Mangold", genre: "Drama / Acción / Historia", imdbId: "tt1950186", imdb: 8.1, description: "Un diseñador y un piloto británico se unen para construir un auto capaz de vencer a Ferrari en las 24 Horas de Le Mans de 1966.", poster: "https://a.ltrbxd.com/resized/film-poster/2/9/1/4/1/9/291419-ford-v-ferrari-0-1000-0-1500-crop.jpg", myScore: 8, review: "" },
-      { title: "Rogue One: A Star Wars Story", year: 2016, director: "Gareth Edwards", genre: "Aventura / Acción / Ciencia ficción", imdbId: "tt3748528", imdb: 7.8, description: "Un grupo de rebeldes improbables se reúne para robar los planos de la Estrella de la Muerte antes de que el Imperio los descubra.", poster: "https://a.ltrbxd.com/resized/film-poster/2/5/8/1/2/8/258128-rogue-one-a-star-wars-story-0-1000-0-1500-crop.jpg", myScore: 6, review: "La peli está bastante buena, por supuesto que no se pueden recrear los personajes del episodio IV que fue en el 77 pero la recreación con IA, tanto del general como de Leia no me termina de agradar, la caricaturizacion de los detalles de de Vader y de Tarkin lo mismo. Aún así la película está buena, me gusta la trama en si pero sobre todo me gusta que suma detalles al episodio siguiente y que el final sea el comienzo de la 4 la verdad que me emociono y me dieron ganas de ver la IV" },
+      { title: "Rogue One: A Star Wars Story", year: 2016, director: "Gareth Edwards", genre: "Aventura / Acción / Ciencia ficción", imdbId: "tt3748528", imdb: 7.8, description: "Un grupo de rebeldes improbables se reúne para robar los planos de la Estrella de la Muerte antes de que el Imperio los descubra.", poster: "https://a.ltrbxd.com/resized/film-poster/2/5/8/1/2/8/258128-rogue-one-a-star-wars-story-0-1000-0-1500-crop.jpg", myScore: 6, review: "La peli está bastante buena, por supuesto que no se pueden recrear los personajes del episodio IV que fue en el 77 pero la recreación con IA, tanto del general como de Leia no me termina de agradar, la caricaturizacion de los detalles de Vader y de Tarkin lo mismo. Aún así la película está buena, me gusta la trama en si pero sobre todo me gusta que suma detalles al episodio siguiente y que el final sea el comienzo de la 4 la verdad que me emociono y me dieron ganas de ver la IV" },
       { title: "La La Land", year: 2016, director: "Damien Chazelle", genre: "Drama / Comedia / Romance", imdbId: "tt3783958", imdb: 8.0, description: "En Los Ángeles, una actriz aspirante y un músico que sueña con su propio club de jazz se cruzan entre audiciones, canciones y noches bajo las estrellas. Cada paso hacia sus sueños los acerca y los aleja.", poster: "https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-1000-0-1500-crop.jpg", myScore: 10, review: "" },
       { title: "Her", year: 2013, director: "Spike Jonze", genre: "Ciencia ficción / Romance / Drama", imdbId: "tt1798709", imdb: 7.9, description: "En un Los Ángeles no tan lejano, Theodore compra un sistema operativo que promete entenderlo mejor que nadie. Lo que empieza como una charla se transforma en una historia de amor que pone a prueba qué significa estar conectado.", poster: "https://upload.wikimedia.org/wikipedia/en/thumb/4/44/Her2013Poster.jpg/500px-Her2013Poster.jpg", myScore: 10, review: "La película me encantó, el hecho de que cuando se hizo era algo re distócico y que hoy no parece tan ajeno a la realidad es tremendo. La reflexión final con la que concluye la película, no la de theodore, sino más bien lo que hace samantha que se va para estar en un lugar utópico sin límites materiales me gusta, sobretodo porque ella lo supera y lo abandona. me encanta cuando catherine le dice que es mucho más fácil una relación con algo artificial, creado para uno, hecho y diseñado, desempeñado solamente para atraer a uno. Cuando ella corrompe su ideal utópico con samantha da cuenta o evidencia, si uno quiere, de lo valioso que es lo humano, con toda sus pros y contras y que obviamente que es más fácil estar con un ente que sede, se acomoda y se moldea a uno mismo.A mi me hizo reflexionar acerca de mi relación, en el hacer introspección y reflexión me di cuenta de lo agradecido que soy, de elegir estar con alguien que amo y elegir y pelear y persistir y hablar para aceptar al otro con todas sus cualidades. No el pensar (cosa que hacen muchos a mi parecer) en lo que podría haber sido una relación o que si algo no le agrada a uno del otro es porque está mal y porque debería estar con otra persona, eso es lo fácil. En tanto se respete al otro, a sus libertades y se charle de las diferencias, prácticamente cualquier relación es posible.El problema recae en la toxicidad principalmente, la toxicidad como concepto amplio y pleno, no como el/ la tóxico/a, ese no. Toxicidad como:”La gente tóxica es aquella que sin que lo parezca, inunda el ambiente de emociones negativas gracias a su capacidad de manipular de forma prácticamente automática e inconsciente para nosotros. El resultado son estados emocionales negativos intensos y cierta sensación de no poder hacer nada.” Eso es lo que uno debe evitar hacer y fomentar a otros a dejar de hacerlo ya que no es, en mi opinión, bueno para nadie. Buenísima la peli, la re contra recomiendo!" },
       { title: "Fast & Furious 6", year: 2013, director: "Justin Lin", genre: "Acción / Crimen / Thriller", imdbId: "tt1905041", imdb: 7.0, description: "Hobbs pide ayuda a Dom y su equipo para detener a un grupo de mercenarios, y Dom se reencuentra con alguien que creía perdido.", poster: "https://a.ltrbxd.com/resized/film-poster/6/9/4/5/3/69453-fast-furious-6-0-1000-0-1500-crop.jpg", myScore: null, review: "" },
@@ -1797,6 +1973,90 @@
       });
     }
 
+    // Vista de una película: póster grande, puntuaciones y reseña.
+    // Vuelve a la vista desde donde se abrió (películas, trilogía o director).
+    let filmReturnTo = 'movies';
+
+    function openMovieView(index) {
+      const movie = movies[index];
+      closeMovieModal();
+      if (!document.getElementById('sagaView').classList.contains('hidden')) filmReturnTo = 'saga';
+      else if (!document.getElementById('directorView').classList.contains('hidden')) filmReturnTo = 'director';
+      else filmReturnTo = 'movies';
+
+      document.getElementById('mainHeader').classList.add('hidden');
+      document.querySelector('.section-nav').classList.add('hidden');
+      document.getElementById('moviesView').classList.add('hidden');
+      document.getElementById('directorView').classList.add('hidden');
+      document.getElementById('sagaView').classList.add('hidden');
+      document.getElementById('movieView').classList.remove('hidden');
+      document.documentElement.classList.add('film-mode');
+
+      const img = document.getElementById('filmPoster');
+      const fallback = document.getElementById('filmPosterFallback');
+      img.style.display = movie.poster ? 'block' : 'none';
+      img.src = movie.poster || '';
+      img.alt = movie.title;
+      fallback.textContent = movie.title;
+      fallback.classList.toggle('hidden', !!movie.poster);
+
+      document.getElementById('filmTitle').textContent = movie.title;
+
+      const meta = document.getElementById('filmMeta');
+      meta.innerHTML = '';
+      meta.appendChild(document.createTextNode(`${movie.year} · `));
+      movie.director.split(', ').forEach((name, i, arr) => {
+        const count = movies.filter(m => m.director.split(', ').includes(name)).length;
+        const el = document.createElement(count >= 3 ? 'a' : 'span');
+        el.textContent = name + (i < arr.length - 1 ? ', ' : '');
+        if (count >= 3) {
+          el.href = '#';
+          el.className = 'dir-link';
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('movieView').classList.add('hidden');
+            document.documentElement.classList.remove('film-mode');
+            openDirectorView(name);
+          });
+        }
+        meta.appendChild(el);
+      });
+      meta.appendChild(document.createTextNode(` · ${movie.genre}`));
+
+      document.getElementById('filmImdb').textContent = movie.imdb != null ? movie.imdb.toFixed(1) : '—';
+      document.getElementById('filmMine').textContent = movie.myScore != null ? movie.myScore.toFixed(1) : '—';
+      document.getElementById('filmDesc').textContent = movie.description || 'Sin descripción todavía.';
+
+      const review = document.getElementById('filmReview');
+      review.innerHTML = '';
+      const paragraphs = (movie.review || '').split('\n\n').filter(p => p.trim());
+      if (paragraphs.length === 0) {
+        review.innerHTML = '<p style="color: #ffffff;">Todavía no me senté a analizar esta película.</p>';
+      } else {
+        paragraphs.forEach(p => {
+          const el = document.createElement('p');
+          el.textContent = p.trim();
+          review.appendChild(el);
+        });
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function closeMovieView() {
+      document.getElementById('movieView').classList.add('hidden');
+      document.documentElement.classList.remove('film-mode');
+      if (filmReturnTo === 'saga') {
+        document.getElementById('sagaView').classList.remove('hidden');
+      } else if (filmReturnTo === 'director') {
+        document.getElementById('directorView').classList.remove('hidden');
+      } else {
+        document.getElementById('mainHeader').classList.remove('hidden');
+        document.querySelector('.section-nav').classList.remove('hidden');
+        document.getElementById('moviesView').classList.remove('hidden');
+      }
+      window.scrollTo(0, 0);
+    }
+
     // Vista de un director: reemplaza la página de películas, con su propio encabezado
     function openDirectorView(name) {
       const films = movies
@@ -1826,6 +2086,7 @@
 
     function setupDirectorListeners() {
       document.getElementById('directorBack').addEventListener('click', closeDirectorView);
+      document.getElementById('filmBack').addEventListener('click', closeMovieView);
     }
 
     function createSagaCard(sagaName) {
@@ -1887,7 +2148,10 @@
 
     function openMovieModal(index) {
       const movie = movies[index];
-      document.getElementById('movieTitle').textContent = movie.title;
+      const titleEl = document.getElementById('movieTitle');
+      titleEl.textContent = movie.title;
+      titleEl.className = 'film-title-link';
+      titleEl.onclick = () => openMovieView(index);
       document.getElementById('movieYear').textContent = `• ${movie.year}`;
       // Cada director con más de tres películas en la página es un enlace a su ventana
       const dirEl = document.getElementById('movieDirector');
@@ -1928,7 +2192,7 @@
       reviewEl.innerHTML = '';
       const paragraphs = (movie.review || '').split('\n\n').filter(p => p.trim());
       if (paragraphs.length === 0) {
-        reviewEl.innerHTML = '<p style="color: var(--text-muted);">Todavía no escribiste una reseña de esta película.</p>';
+        reviewEl.innerHTML = '<p style="color: #ffffff;">Todavía no me senté a analizar esta película.</p>';
       } else {
         paragraphs.forEach(p => {
           const el = document.createElement('p');
