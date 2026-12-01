@@ -1888,9 +1888,9 @@
       dirEl.innerHTML = '';
       movie.director.split(', ').forEach((name, i, arr) => {
         const count = movies.filter(m => m.director.split(', ').includes(name)).length;
-        const el = document.createElement(count > 3 ? 'a' : 'span');
+        const el = document.createElement(count >= 3 ? 'a' : 'span');
         el.textContent = name + (i < arr.length - 1 ? ', ' : '');
-        if (count > 3) {
+        if (count >= 3) {
           el.href = '#';
           el.className = 'dir-link';
           el.addEventListener('click', (e) => {
